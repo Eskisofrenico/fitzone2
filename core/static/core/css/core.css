@@ -1,0 +1,225 @@
+/* Core CSS para FitZone Gym */
+
+/* Variables de color */
+:root {
+    --primary-color: #FF4444;
+    --secondary-color: #1a1a1a;
+    --accent-color: #FFD700;
+    --bg-color: #f8f9fa;
+}
+
+/* Estilos globales */
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--secondary-color);
+    background-color: var(--bg-color);
+    padding-top: 76px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+}
+
+/* Navbar */
+.navbar-brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    margin-left: 10px;
+}
+
+.navbar {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Hero Banner */
+.hero-banner {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* Estadísticas */
+.stats-section {
+    padding: 60px 0;
+}
+
+.stat-item {
+    padding: 20px;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin: 10px 0;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.9);
+}
+
+/* Secciones */
+.section-title {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+}
+
+/* Clases destacadas */
+.class-card {
+    border: none;
+    border-radius: 0;           /* sin bordes redondeados */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    overflow: hidden;
+    display: flex;               /* Igualar alturas */
+    flex-direction: column;      /* Mantener imagen arriba y contenido abajo */
+    height: 100%;                /* Ocupar toda la columna */
+}
+
+.class-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.class-card img {
+    transition: transform 0.3s;
+}
+
+.class-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Forzar mismas dimensiones de imagen y cuerpo en todas las cards */
+.class-card .card-img-top {
+    height: 250px;              /* Altura consistente de las imágenes */
+    width: 100%;
+    object-fit: cover;          /* Recorte proporcional */
+    border-radius: 0;           /* sin bordes redondeados */
+}
+
+.class-card .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;                    /* Ocupa el espacio restante para igualar altura */
+}
+
+.class-card .card-body .btn,
+.class-card .btn {
+    margin-top: auto;           /* Botón al fondo para todas */
+}
+
+/* Buttons */
+.btn-danger {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    transition: all 0.3s;
+}
+
+.btn-danger:hover {
+    background-color: #cc0000;
+    border-color: #cc0000;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255,68,68,0.3);
+}
+
+/* Banner de página */
+.page-banner {
+    padding: 80px 0;
+    /* Fondo consistente para todas las secciones */
+    background: #1a1a1a;                         /* Fallback */
+    background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%) !important;
+    color: #ffffff;
+    min-height: 180px;                           /* Garantiza bloque visible */
+}
+
+/* Footer */
+footer {
+    background-color: var(--secondary-color);
+}
+
+.footer-text {
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 10px;
+}
+
+.social-link {
+    color: #fff;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+.social-link:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+/* Feature boxes */
+.feature-box {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    height: 100%;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Schedule box */
+.schedule-box {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Contact info */
+.contact-item {
+    text-align: center;
+}
+
+.contact-item i {
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* Galería - imágenes con misma dimensión */
+.gallery-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+}
+

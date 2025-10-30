@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ gym_class.name }} - {{ gym_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'classes/css/classes.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<div class="page-banner text-white text-center py-5">
+    <div class="container">
+        <h1 class="display-4 mb-3">{{ gym_class.name }}</h1>
+        <p class="lead">Descubre todos los detalles de esta clase</p>
+    </div>
+</div>
+
+<!-- Detalle de Clase -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <img src="{{ gym_class.img }}" class="img-fluid rounded shadow" alt="{{ gym_class.name }}">
+            </div>
+            <div class="col-lg-6">
+                <h2 class="mb-3">{{ gym_class.name }}</h2>
+                <p class="lead">{{ gym_class.description }}</p>
+                
+                <div class="class-details mt-4">
+                    <h4 class="mb-3">Detalles de la Clase</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <i class="fas fa-user text-danger"></i> <strong>Instructor:</strong>
+                            <a href="{% url 'classes:instructor_detail' gym_class.instructor.pk %}">{{ gym_class.instructor.name }}</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-clock text-danger"></i> <strong>Duración:</strong> {{ gym_class.duration }} minutos
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-users text-danger"></i> <strong>Capacidad:</strong> {{ gym_class.capacity }} personas
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-calendar text-danger"></i> <strong>Horario:</strong> {{ gym_class.schedule }}
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-certificate text-danger"></i> <strong>Especialización del Instructor:</strong>
+                            {{ gym_class.instructor.specialization }}
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{% url 'core:contact' %}" class="btn btn-danger btn-lg me-3">
+                        <i class="fas fa-calendar-check"></i> Reservar Clase
+                    </a>
+                    <a href="{% url 'classes:class_list' %}" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-arrow-left"></i> Volver
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Información del Instructor -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h3 class="mb-4">Conoce a tu Instructor</h3>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-3 text-center">
+                                <img src="{{ gym_class.instructor.img }}" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;" alt="{{ gym_class.instructor.name }}">
+                            </div>
+                            <div class="col-md-9">
+                                <h4>{{ gym_class.instructor.name }}</h4>
+                                <p class="text-muted"><i class="fas fa-star text-warning"></i> {{ gym_class.instructor.specialization }}</p>
+                                <p>{{ gym_class.instructor.bio }}</p>
+                                <p class="mb-0"><strong>Experiencia:</strong> {{ gym_class.instructor.years_experience }} años</p>
+                                <a href="{% url 'classes:instructor_detail' gym_class.instructor.pk %}" class="btn btn-outline-danger mt-2">
+                                    Ver Perfil Completo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

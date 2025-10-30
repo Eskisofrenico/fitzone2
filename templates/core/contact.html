@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Contacto - {{ gym_name }}{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<div class="page-banner text-white text-center py-5">
+    <div class="container">
+        <h1 class="display-4 mb-3">Contacto</h1>
+        <p class="lead">Estamos aquí para ayudarte</p>
+    </div>
+</div>
+
+<!-- Formulario de Contacto -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <h2 class="section-title mb-4">Envíanos un Mensaje</h2>
+                <form method="post" action="">
+                    {% csrf_token %}
+                    {% crispy form %}
+                </form>
+            </div>
+            <div class="col-lg-6">
+                <h2 class="section-title mb-4">Información de Contacto</h2>
+                <div class="contact-info">
+                    <div class="contact-item mb-4">
+                        <i class="fas fa-map-marker-alt fa-2x text-danger mb-3"></i>
+                        <h5>Dirección</h5>
+                        <p>{{ gym_address }}</p>
+                    </div>
+                    <div class="contact-item mb-4">
+                        <i class="fas fa-phone fa-2x text-danger mb-3"></i>
+                        <h5>Teléfono</h5>
+                        <p>{{ gym_phone }}</p>
+                    </div>
+                    <div class="contact-item mb-4">
+                        <i class="fas fa-envelope fa-2x text-danger mb-3"></i>
+                        <h5>Email</h5>
+                        <p>{{ gym_email }}</p>
+                    </div>
+                    <div class="contact-item mb-4">
+                        <i class="fas fa-clock fa-2x text-danger mb-3"></i>
+                        <h5>Horarios</h5>
+                        <p>{{ gym_schedule }}</p>
+                    </div>
+                </div>
+
+                <h5 class="mt-4 mb-3">Síguenos en Redes Sociales</h5>
+                <div class="social-links">
+                    <a href="{{ social_media.facebook }}" target="_blank" class="social-link me-3">
+                        <i class="fab fa-facebook fa-2x text-primary"></i>
+                    </a>
+                    <a href="{{ social_media.instagram }}" target="_blank" class="social-link me-3">
+                        <i class="fab fa-instagram fa-2x text-danger"></i>
+                    </a>
+                    <a href="{{ social_media.youtube }}" target="_blank" class="social-link me-3">
+                        <i class="fab fa-youtube fa-2x text-danger"></i>
+                    </a>
+                    <a href="{{ social_media.whatsapp }}" target="_blank" class="social-link">
+                        <i class="fab fa-whatsapp fa-2x text-success"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

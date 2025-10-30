@@ -1,0 +1,51 @@
+<footer class="bg-dark text-white py-5 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="text-danger mb-3">
+                    <i class="fas fa-dumbbell"></i> {{ gym_name }}
+                </h5>
+                <p class="footer-text">{{ gym_address }}</p>
+                <p class="footer-text">
+                    <i class="fas fa-phone"></i> {{ gym_phone }}
+                </p>
+                <p class="footer-text">
+                    <i class="fas fa-envelope"></i> {{ gym_email }}
+                </p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="text-danger mb-3">Horarios</h5>
+                <p class="footer-text">{{ gym_schedule }}</p>
+                <div class="mt-3">
+                    <p class="footer-text"><strong>Estadísticas del Gimnasio:</strong></p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-dumbbell text-warning"></i> {{ total_classes }} Clases</li>
+                        <li><i class="fas fa-users text-warning"></i> {{ total_instructors }} Instructores</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="text-danger mb-3">Síguenos</h5>
+                <div class="social-links">
+                    <a href="{{ social_media.facebook }}" target="_blank" class="social-link me-3">
+                        <i class="fab fa-facebook fa-2x"></i>
+                    </a>
+                    <a href="{{ social_media.instagram }}" target="_blank" class="social-link me-3">
+                        <i class="fab fa-instagram fa-2x"></i>
+                    </a>
+                    <a href="{{ social_media.youtube }}" target="_blank" class="social-link me-3">
+                        <i class="fab fa-youtube fa-2x"></i>
+                    </a>
+                    <a href="{{ social_media.whatsapp }}" target="_blank" class="social-link">
+                        <i class="fab fa-whatsapp fa-2x"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <hr class="my-4">
+        <div class="text-center">
+            <p class="mb-0">&copy; 2025 {{ gym_name }}. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+

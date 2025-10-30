@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Instructores - {{ gym_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'classes/css/classes.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<div class="page-banner text-white text-center py-5">
+    <div class="container">
+        <h1 class="display-4 mb-3">Nuestros Instructores</h1>
+        <p class="lead">Profesionales certificados a tu servicio</p>
+    </div>
+</div>
+
+<!-- Lista de Instructores -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            {% for instructor in instructors %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="class-card h-100 text-center">
+                    <img src="{{ instructor.img }}" class="card-img-top rounded-circle mx-auto mt-3" alt="{{ instructor.name }}" style="width: 200px; height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ instructor.name }}</h5>
+                        <p class="text-danger"><i class="fas fa-star"></i> {{ instructor.specialization }}</p>
+                        <p class="card-text">{{ instructor.bio|truncatewords:20 }}</p>
+                        <p class="text-muted">
+                            <i class="fas fa-certificate"></i> {{ instructor.years_experience }} años de experiencia
+                        </p>
+                        <a href="{% url 'classes:instructor_detail' instructor.pk %}" class="btn btn-danger">Ver Perfil</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                <p class="lead">No hay instructores disponibles en este momento.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Paginación -->
+        {% if is_paginated %}
+        <nav aria-label="Paginación de instructores">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+                </li>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+                {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+

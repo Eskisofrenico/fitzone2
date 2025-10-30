@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Solicitud Enviada - {{ gym_name }}{% endblock %}
+
+{% block content %}
+<section class="py-5" style="min-height: 60vh; display: flex; align-items: center;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 text-center">
+        <div class="card shadow border-0">
+          <div class="card-body py-5">
+            <div class="mb-3">
+              <i class="fas fa-paper-plane fa-3x text-success"></i>
+            </div>
+            <h2 class="mb-3">¡Solicitud enviada con éxito!</h2>
+            <p class="lead mb-4">Gracias por contactarnos. En breve nos pondremos en contacto contigo.</p>
+            <div class="text-muted mb-4">Serás redirigido al inicio en <span id="countdown">5</span> segundos...</div>
+            <a href="{{ redirect_url }}" class="btn btn-danger">Ir al inicio ahora</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function(){
+    const delay = parseInt('{{ delay_seconds|default:"5" }}', 10);
+    let remaining = delay;
+    const countdownEl = document.getElementById('countdown');
+    const interval = setInterval(function(){
+      remaining -= 1;
+      if(countdownEl){ countdownEl.textContent = remaining; }
+      if(remaining <= 0){
+        clearInterval(interval);
+        window.location.href = "{{ redirect_url }}";
+      }
+    }, 1000);
+  })();
+</script>
+{% endblock %}
+
+

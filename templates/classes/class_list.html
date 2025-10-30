@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Clases - {{ gym_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'classes/css/classes.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<div class="page-banner text-white text-center py-5">
+    <div class="container">
+        <h1 class="display-4 mb-3">Nuestras Clases</h1>
+        <p class="lead">Elige la que mejor se adapte a ti</p>
+    </div>
+</div>
+
+<!-- Filtros -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <form method="get" class="filter-form">
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <input type="text" name="instructor" class="form-control" placeholder="Buscar por instructor..." value="{{ request.GET.instructor }}">
+                        </div>
+                        <div class="col-md-5">
+                            <input type="number" name="duration" class="form-control" placeholder="Duración en minutos..." value="{{ request.GET.duration }}">
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-danger w-100">
+                                <i class="fas fa-filter"></i> Filtrar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                {% if request.GET.instructor or request.GET.duration %}
+                <div class="text-center mt-3">
+                    <a href="{% url 'classes:class_list' %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-times"></i> Limpiar Filtros
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Lista de Clases -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            {% for class in classes %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="class-card h-100">
+                    <img src="{{ class.img }}" class="card-img-top" alt="{{ class.name }}" style="height: 250px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ class.name }}</h5>
+                        <p class="card-text">{{ class.description|truncatewords:20 }}</p>
+                        <div class="class-info mb-3">
+                            <p class="mb-1"><i class="fas fa-user text-danger"></i> <strong>Instructor:</strong> {{ class.instructor.name }}</p>
+                            <p class="mb-1"><i class="fas fa-clock text-danger"></i> <strong>Duración:</strong> {{ class.duration }} min</p>
+                            <p class="mb-1"><i class="fas fa-users text-danger"></i> <strong>Capacidad:</strong> {{ class.capacity }}</p>
+                            <p class="mb-0"><i class="fas fa-calendar text-danger"></i> <strong>Horario:</strong> {{ class.schedule }}</p>
+                        </div>
+                        <a href="{% url 'classes:class_detail' class.pk %}" class="btn btn-danger">Ver Detalles</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <p class="lead">No se encontraron clases con los filtros seleccionados.</p>
+                <a href="{% url 'classes:class_list' %}" class="btn btn-danger">Ver Todas las Clases</a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Paginación -->
+        {% if is_paginated %}
+        <nav aria-label="Paginación de clases">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.instructor %}&instructor={{ request.GET.instructor }}{% endif %}{% if request.GET.duration %}&duration={{ request.GET.duration }}{% endif %}">Anterior</a>
+                </li>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+                {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}{% if request.GET.instructor %}&instructor={{ request.GET.instructor }}{% endif %}{% if request.GET.duration %}&duration={{ request.GET.duration }}{% endif %}">{{ num }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.instructor %}&instructor={{ request.GET.instructor }}{% endif %}{% if request.GET.duration %}&duration={{ request.GET.duration }}{% endif %}">Siguiente</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
