@@ -10,8 +10,9 @@
         <div class="row align-items-center">
             <div class="col-lg-6">
                 <h1 class="hero-title">Transforma Tu Cuerpo, Transforma Tu Vida</h1>
-                <p class="hero-subtitle">En {{ gym_name }}, tu mejor versión te espera. Únete a nuestra comunidad fitness hoy.</p>
-                <a href="{% url 'classes:class_list' %}" class="btn btn-danger btn-lg me-3">
+                <p class="hero-subtitle">En {{ gym_name }}, tu mejor versión te espera. Únete a nuestra comunidad
+                    fitness hoy.</p>
+                <a href="{% url 'classes:class_list' %}" class="btn btn-primary btn-lg me-3">
                     Ver Clases
                 </a>
                 <a href="{% url 'core:contact' %}" class="btn btn-outline-light btn-lg">
@@ -19,33 +20,34 @@
                 </a>
             </div>
             <div class="col-lg-6">
-                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800" class="img-fluid rounded" alt="Gimnasio">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800" class="img-fluid rounded"
+                    alt="Gimnasio">
             </div>
         </div>
     </div>
 </section>
 
 <!-- Estadísticas -->
-<section class="stats-section py-5 bg-dark text-white">
+<section class="stats-section py-5">
     <div class="container">
         <div class="row text-center">
             <div class="col-md-4 mb-4 mb-md-0">
                 <div class="stat-item">
-                    <i class="fas fa-dumbbell fa-3x text-danger mb-3"></i>
+                    <i class="fas fa-dumbbell fa-3x text-primary mb-3"></i>
                     <h3 class="stat-number">{{ total_classes }}+</h3>
                     <p class="stat-label">Clases Disponibles</p>
                 </div>
             </div>
             <div class="col-md-4 mb-4 mb-md-0">
                 <div class="stat-item">
-                    <i class="fas fa-users fa-3x text-danger mb-3"></i>
+                    <i class="fas fa-users fa-3x text-primary mb-3"></i>
                     <h3 class="stat-number">{{ total_instructors }}+</h3>
                     <p class="stat-label">Instructores Certificados</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="stat-item">
-                    <i class="fas fa-clock fa-3x text-danger mb-3"></i>
+                    <i class="fas fa-clock fa-3x text-primary mb-3"></i>
                     <h3 class="stat-number">24/7</h3>
                     <p class="stat-label">Horarios Flexibles</p>
                 </div>
@@ -61,7 +63,8 @@
         <div class="row">
             <div class="col-md-4 mb-4">
                 <div class="class-card h-100">
-                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400" class="card-img-top" alt="Yoga">
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400" class="card-img-top"
+                        alt="Yoga">
                     <div class="card-body">
                         <h5 class="card-title">Yoga</h5>
                         <p class="card-text">Relaja tu mente y fortalece tu cuerpo con nuestras clases de yoga.</p>
@@ -71,7 +74,8 @@
             </div>
             <div class="col-md-4 mb-4">
                 <div class="class-card h-100">
-                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400" class="card-img-top" alt="CrossFit">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400" class="card-img-top"
+                        alt="CrossFit">
                     <div class="card-body">
                         <h5 class="card-title">CrossFit</h5>
                         <p class="card-text">Entrenamiento funcional de alta intensidad para todos los niveles.</p>
@@ -81,7 +85,8 @@
             </div>
             <div class="col-md-4 mb-4">
                 <div class="class-card h-100">
-                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400" class="card-img-top" alt="HIIT">
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400" class="card-img-top"
+                        alt="HIIT">
                     <div class="card-body">
                         <h5 class="card-title">HIIT</h5>
                         <p class="card-text">Quema grasa y mejora tu condición física en sesiones intensas.</p>
@@ -94,18 +99,17 @@
 </section>
 
 <!-- Horarios -->
-<section class="schedule-section py-5 bg-light">
+<section class="schedule-section py-5">
     <div class="container">
         <h2 class="section-title text-center mb-5">Horarios de Operación</h2>
         <div class="row">
             <div class="col-md-6 mx-auto">
                 <div class="schedule-box text-center">
                     <p class="lead">{{ gym_schedule }}</p>
-                    <a href="{% url 'core:contact' %}" class="btn btn-danger mt-3">Reserva tu Lugar</a>
+                    <a href="{% url 'core:contact' %}" class="btn btn-primary mt-3">Reserva tu Lugar</a>
                 </div>
             </div>
         </div>
     </div>
 </section>
 {% endblock %}
-

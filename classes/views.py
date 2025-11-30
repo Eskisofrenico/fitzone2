@@ -11,7 +11,8 @@ class ClassListView(ListView):
     paginate_by = 10
 
     def get_queryset(self):
-        queryset = GymClass.objects.all()
+        # Usar select_related para optimizar la consulta y cargar el instructor
+        queryset = GymClass.objects.select_related('instructor').all()
         
         # Filtro por instructor
         instructor = self.request.GET.get('instructor')

@@ -8,16 +8,16 @@ def gym_info(request):
     
     return {
         'gym_name': 'FitZone Gym',
-        'gym_phone': '+52 55 1234 5678',
+        'gym_phone': '+56 2 2345 6789',
         'gym_email': 'info@fitzonegym.com',
-        'gym_address': 'Av. Reforma 123, CDMX, México',
+        'gym_address': 'Av. Providencia 2594, Providencia, Santiago, Chile',
         'gym_schedule': 'Lunes a Viernes: 6:00 AM - 10:00 PM | Sábados y Domingos: 8:00 AM - 8:00 PM',
         'total_classes': GymClass.objects.count(),
         'total_instructors': Instructor.objects.count(),
         'social_media': {
-            'facebook': 'https://www.facebook.com/fitzonegym',
-            'instagram': 'https://www.instagram.com/fitzonegym',
-            'youtube': 'https://www.youtube.com/fitzonegym',
-            'whatsapp': 'https://wa.me/525512345678',
+            'facebook': '#',
+            'instagram': '#',
+            'youtube': '#',
+            'whatsapp': '#',
         }
     }

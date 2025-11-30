@@ -32,6 +32,9 @@ INSTALLED_APPS = [
     # Local apps
     'core',
     'classes',
+    'accounts',
+    'api',
+    'integration',
 ]
 
 MIDDLEWARE = [
@@ -107,3 +110,12 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
 
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'sandbox.smtp.mailtrap.io'
+EMAIL_PORT = 2525  # Puerto recomendado por Mailtrap (también: 25, 465, 587)
+EMAIL_USE_TLS = True  # Usar TLS
+EMAIL_USE_SSL = False
+EMAIL_HOST_USER = os.environ.get('MAILTRAP_USERNAME', '351518370c8b6d')  # Username de Mailtrap
+EMAIL_HOST_PASSWORD = os.environ.get('MAILTRAP_PASSWORD', '85da06d7605f3d')  # Password de Mailtrap
+DEFAULT_FROM_EMAIL = 'noreply@fitzonegym.com'  # Email por defecto

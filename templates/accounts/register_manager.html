@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card" style="background-color: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.1);">
+                <div class="card-header text-white" style="background-color: rgba(14, 165, 233, 0.8); border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                    <h3 class="card-title mb-0">Registro de Gestor</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <div class="d-grid gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary">Registrarse</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Estilos para formulario de registro - texto blanco */
+    .card-body label,
+    .card-body .form-text,
+    .card-body .helptext,
+    .card-body ul.errorlist li,
+    .card-body .text-muted {
+        color: #f8fafc !important;
+    }
+    
+    .card-body .form-control {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #f8fafc;
+    }
+    
+    .card-body .form-control:focus {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: #0ea5e9;
+        color: #f8fafc;
+    }
+    
+    .card-body ul.errorlist {
+        color: #ff6b6b;
+    }
+</style>
+{% endblock %}

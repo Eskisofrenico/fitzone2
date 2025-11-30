@@ -12,12 +12,6 @@ SUBJECT_CHOICES = [
     ('other', 'Otro'),
 ]
 
-CONTACT_CHOICES = [
-    ('email', 'Email'),
-    ('phone', 'Teléfono'),
-    ('whatsapp', 'WhatsApp'),
-]
-
 
 class ContactForm(forms.Form):
     """Formulario de contacto usando crispy-forms"""
@@ -41,19 +35,12 @@ class ContactForm(forms.Form):
     subject = forms.ChoiceField(
         choices=SUBJECT_CHOICES,
         label='Asunto',
-        widget=forms.Select(attrs={'class': 'form-control'})
+        widget=forms.Select(attrs={'class': 'form-select'})
     )
     
     message = forms.CharField(
         label='Mensaje',
         widget=forms.Textarea(attrs={'class': 'form-control', 'rows': 5})
-    )
-    
-    preferred_contact = forms.ChoiceField(
-        choices=CONTACT_CHOICES,
-        label='Forma de Contacto Preferida',
-        widget=forms.RadioSelect(),
-        initial='email'
     )
 
     def __init__(self, *args, **kwargs):
@@ -66,7 +53,6 @@ class ContactForm(forms.Form):
             'phone',
             'subject',
             'message',
-            'preferred_contact',
             Submit('submit', 'Enviar Mensaje', css_class='btn btn-primary')
         )
 

@@ -2,10 +2,40 @@
 
 /* Filtros */
 .filter-form {
-    background: white;
-    padding: 20px;
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.filter-form .form-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 8px;
+}
+
+.filter-form .form-control {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
     border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+}
+
+.filter-form .form-control:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #0ea5e9;
+    color: #f8fafc;
+    box-shadow: 0 0 0 0.25rem rgba(14, 165, 233, 0.25);
+}
+
+.filter-form .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
 }
 
 /* Class info */
@@ -109,6 +139,25 @@
 
 .class-detail-img:hover {
     transform: scale(1.02);
+}
+
+/* Cards de clases del instructor - texto blanco */
+/* Aplicar estilos a las cards dentro de la sección de detalle del instructor */
+section.py-5 .card {
+    background-color: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+section.py-5 .card .card-body {
+    color: #f8fafc;
+}
+
+section.py-5 .card .card-title {
+    color: #f8fafc !important;
+}
+
+section.py-5 .card .card-text {
+    color: #cbd5e1 !important;
 }
 
 /* Pagination styling */

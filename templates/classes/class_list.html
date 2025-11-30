@@ -17,28 +17,36 @@
 </div>
 
 <!-- Filtros -->
-<section class="py-4 bg-light">
+<section class="py-5">
     <div class="container">
         <div class="row">
-            <div class="col-md-8 mx-auto">
+            <div class="col-lg-10 col-xl-8 mx-auto">
                 <form method="get" class="filter-form">
-                    <div class="row g-3">
+                    <div class="row g-3 align-items-end">
                         <div class="col-md-5">
-                            <input type="text" name="instructor" class="form-control" placeholder="Buscar por instructor..." value="{{ request.GET.instructor }}">
+                            <label for="instructor" class="form-label text-white mb-2">
+                                <i class="fas fa-user"></i> Buscar por instructor
+                            </label>
+                            <input type="text" name="instructor" id="instructor" class="form-control"
+                                placeholder="Buscar por instructor..." value="{{ request.GET.instructor }}">
                         </div>
                         <div class="col-md-5">
-                            <input type="number" name="duration" class="form-control" placeholder="Duración en minutos..." value="{{ request.GET.duration }}">
+                            <label for="duration" class="form-label text-white mb-2">
+                                <i class="fas fa-clock"></i> Duración en minutos
+                            </label>
+                            <input type="number" name="duration" id="duration" class="form-control"
+                                placeholder="Duración en minutos..." value="{{ request.GET.duration }}">
                         </div>
                         <div class="col-md-2">
-                            <button type="submit" class="btn btn-danger w-100">
+                            <button type="submit" class="btn btn-primary w-100">
                                 <i class="fas fa-filter"></i> Filtrar
                             </button>
                         </div>
                     </div>
                 </form>
                 {% if request.GET.instructor or request.GET.duration %}
-                <div class="text-center mt-3">
-                    <a href="{% url 'classes:class_list' %}" class="btn btn-outline-secondary btn-sm">
+                <div class="text-center mt-4">
+                    <a href="{% url 'classes:class_list' %}" class="btn btn-outline-light btn-sm">
                         <i class="fas fa-times"></i> Limpiar Filtros
                     </a>
                 </div>
@@ -55,7 +63,8 @@
             {% for class in classes %}
             <div class="col-lg-4 col-md-6 mb-4">
                 <div class="class-card h-100">
-                    <img src="{{ class.img }}" class="card-img-top" alt="{{ class.name }}" style="height: 250px; object-fit: cover;">
+                    <img src="{{ class.img }}" class="card-img-top" alt="{{ class.name }}"
+                        style="height: 250px; object-fit: cover;">
                     <div class="card-body">
                         <h5 class="card-title">{{ class.name }}</h5>
                         <p class="card-text">{{ class.description|truncatewords:20 }}</p>
@@ -84,10 +93,11 @@
             <ul class="pagination justify-content-center">
                 {% if page_obj.has_previous %}
                 <li class="page-item">
-                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.instructor %}&instructor={{ request.GET.instructor }}{% endif %}{% if request.GET.duration %}&duration={{ request.GET.duration }}{% endif %}">Anterior</a>
+                    <a class="page-link"
+                        href="?page={{ page_obj.previous_page_number }}{% if request.GET.instructor %}&instructor={{ request.GET.instructor }}{% endif %}{% if request.GET.duration %}&duration={{ request.GET.duration }}{% endif %}">Anterior</a>
                 </li>
                 {% endif %}
-                
+
                 {% for num in page_obj.paginator.page_range %}
                 {% if page_obj.number == num %}
                 <li class="page-item active">
@@ -95,14 +105,17 @@
                 </li>
                 {% else %}
                 <li class="page-item">
-                    <a class="page-link" href="?page={{ num }}{% if request.GET.instructor %}&instructor={{ request.GET.instructor }}{% endif %}{% if request.GET.duration %}&duration={{ request.GET.duration }}{% endif %}">{{ num }}</a>
+                    <a class="page-link"
+                        href="?page={{ num }}{% if request.GET.instructor %}&instructor={{ request.GET.instructor }}{% endif %}{% if request.GET.duration %}&duration={{ request.GET.duration }}{% endif %}">{{
+                        num }}</a>
                 </li>
                 {% endif %}
                 {% endfor %}
-                
+
                 {% if page_obj.has_next %}
                 <li class="page-item">
-                    <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.instructor %}&instructor={{ request.GET.instructor }}{% endif %}{% if request.GET.duration %}&duration={{ request.GET.duration }}{% endif %}">Siguiente</a>
+                    <a class="page-link"
+                        href="?page={{ page_obj.next_page_number }}{% if request.GET.instructor %}&instructor={{ request.GET.instructor }}{% endif %}{% if request.GET.duration %}&duration={{ request.GET.duration }}{% endif %}">Siguiente</a>
                 </li>
                 {% endif %}
             </ul>
@@ -111,4 +124,3 @@
     </div>
 </section>
 {% endblock %}
-
